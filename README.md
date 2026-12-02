@@ -1,4 +1,4 @@
-# 传递过程课程 Project — 建模
+# Advanced Transport Phenomena Course Project — Modeling
 
 COMSOL simulations, Python numerical modeling, and result verification for Advanced Transport Phenomena coursework.
 
