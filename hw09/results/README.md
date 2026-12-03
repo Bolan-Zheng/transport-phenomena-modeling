@@ -4,16 +4,25 @@ This folder contains the sphere-flow data and figures (Part 1) and cylinder-flow
 
 ## Part 1 — Sphere drag data and figures
 
-These CSV files were transcribed from the user's COMSOL result-table screenshots, not exported directly from the solver. Values retain the displayed precision; no extra precision or new simulations are implied.
+The sphere CSV files were transcribed from the user's COMSOL result-table screenshots, not exported directly from the solver. Values retain the displayed precision; no extra precision or new simulations are implied.
 
 ### Files
 
-- `HW9_Sphere_Drag_Reynolds_Sweep.csv`: eleven original-channel cases, Re = 0.1 to 500. Total, pressure, viscous and reaction forces are in N; Cd is dimensionless. Pressure/viscous contributions at Re = 500 were not supplied and are left blank, not inferred or set to zero.
-- `HW9_Sphere_Validation_Re0p1.csv`: four sequential mesh/boundary/domain checks at Re = 0.1.
-- `HW9_Sphere_Cd_vs_Re.png` / `.svg`: original-channel drag curve and the Stokes low-Re reference.
-- `HW9_Sphere_Validation_Re0p1.png` / `.svg`: stress- and reaction-based coefficients for the four checks.
+- [HW9_Sphere_Drag_Reynolds_Sweep.csv](HW9_Sphere_Drag_Reynolds_Sweep.csv): eleven original-channel cases, Re = 0.1 to 500. Total, pressure, viscous and reaction forces are in N; Cd is dimensionless. Pressure/viscous contributions at Re = 500 were not supplied and are left blank, not inferred or set to zero.
+- [HW9_Sphere_Validation_Re0p1.csv](HW9_Sphere_Validation_Re0p1.csv): four sequential mesh/boundary/domain checks at Re = 0.1.
+- [HW9_Sphere_Cd_vs_Re.png](HW9_Sphere_Cd_vs_Re.png) / [SVG](HW9_Sphere_Cd_vs_Re.svg): original-channel drag curve and the Stokes low-Re reference.
+- [HW9_Sphere_Validation_Re0p1.png](HW9_Sphere_Validation_Re0p1.png) / [SVG](HW9_Sphere_Validation_Re0p1.svg): stress- and reaction-based coefficients for the four checks.
 
 The two Python-generated sphere chart PNGs are 300 dpi. SVG files retain vector graphics and text for resizing. Titles, axis labels, legends and explanatory notes are included in both formats.
+
+### Screenshot index
+
+| File | Content |
+| --- | --- |
+| [HW9_Re10_Velocity_Longitudinal.png](HW9_Re10_Velocity_Longitudinal.png) | Re = 10 velocity magnitude on the longitudinal plane through the sphere center. |
+| [HW9_Re10_Velocity_Transverse.png](HW9_Re10_Velocity_Transverse.png) | Re = 10 velocity magnitude on the transverse plane through the sphere center. |
+| [HW9_Re10_Streamlines.png](HW9_Re10_Streamlines.png) | Re = 10 streamlines across the channel. |
+| [HW9_Re10_Velocity_Streamlines_Closeup.png](HW9_Re10_Velocity_Streamlines_Closeup.png) | Close-up of the sphere with velocity magnitude and streamlines overlaid. |
 
 ### Definitions and conditions
 
@@ -45,7 +54,7 @@ The supplied extended table adds Re = 500 with FD = 6.9348e-5 N, reaction drag =
 
 Re = 1000 reached 100 Newton iterations and the stationary solver reported: "Maximum number of Newton iterations reached" and "Returned solution is not converged." Although the parameter remained selectable and its final iterate could be evaluated, it is excluded from the valid-results CSV and curve. Re = 5000 and 10000 were requested but no completed results were supplied; they are not plotted. The failure is specific to this mesh, solver and parameter-stepping configuration, not proof of a physical critical Reynolds number or a universal convergence ceiling.
 
-See `../report/HW9_Sphere_Conclusions.md` for report-ready conclusions and limitations.
+See [HW9_Sphere_Conclusions.md](../report/HW9_Sphere_Conclusions.md) for report-ready conclusions and limitations.
 
 Reproduce figures using `python hw09/src/plot_sphere_drag.py` with numpy and matplotlib installed. No COMSOL solve is performed.
 
@@ -96,29 +105,12 @@ Reference workflow: [COMSOL — Flow Past a Cylinder](https://doc.comsol.com/6.4
 | [HW9_Cylinder_Re100_Drag_Zoom.png](HW9_Cylinder_Re100_Drag_Zoom.png) | The same drag result with a zoomed display (approximately 2.5–7 s); no additional solve or smoothing. |
 | [HW9_Cylinder_Re100_Velocity_t7s.png](HW9_Cylinder_Re100_Velocity_t7s.png) | Velocity magnitude at t = 7 s, with the channel, alternating wake pattern, coordinates and color scale. |
 
-#### Lift coefficient
+### Brief observations
 
-![Cylinder lift coefficient, Re = 100](HW9_Cylinder_Re100_Lift.png)
-
-The later lift oscillations are approximately -0.90 to +0.86, with a visually estimated period of 0.34–0.35 s (about 2.9 Hz).
-
-#### Drag coefficient: full time history
-
-![Cylinder drag coefficient, Re = 100](HW9_Cylinder_Re100_Drag.png)
-
-The startup response is followed by small periodic variations around approximately 3.16.
-
-#### Drag coefficient: zoomed view
-
-![Cylinder drag coefficient, zoomed view, Re = 100](HW9_Cylinder_Re100_Drag_Zoom.png)
-
-Later values are approximately 3.14–3.18. The visually estimated period is about 0.17 s, approximately half the lift period.
-
-#### Velocity magnitude at 7 s
-
-![Cylinder velocity magnitude at t = 7 s, Re = 100](HW9_Cylinder_Re100_Velocity_t7s.png)
-
-The winding, alternating wake pattern is consistent with the periodic force histories. Colors show speed magnitude, not vorticity sign or rotation direction.
+- Lift: later oscillations are approximately -0.90 to +0.86, with a visually estimated period of 0.34–0.35 s (about 2.9 Hz).
+- Drag: after startup, small periodic variations occur around approximately 3.16; later values are approximately 3.14–3.18.
+- The visually estimated drag period is about 0.17 s, approximately half the lift period.
+- The winding, alternating wake pattern is consistent with the periodic force histories. Colors show speed magnitude, not vorticity sign or rotation direction.
 
 ### Sampling, provenance and status
 
