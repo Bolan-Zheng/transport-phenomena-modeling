@@ -11,6 +11,10 @@ COMSOL modeling and Python postprocessing for Advanced Transport Phenomena cours
 
 The unconverged sphere Re = 1000 iterate is excluded. A completed solve is not, by itself, evidence of mesh independence or physical stability; neither study includes a complete mesh/time-step-independence assessment.
 
+## Sphere drag normalization
+
+Equation (2) in the [HW9 assignment prompt](hw09/Homework%209.pdf) contains an extra factor of 2 in the denominator's sphere-area term (`2*pi*R^2`). The sphere's projected area is `pi*R^2`, so this repository follows Equation (1): `CD = 2*FD/(rho*U0^2*pi*R^2)`, consistent with the Stokes reference `CD = 24/Re`. This is a note on the assignment's typographical inconsistency; the existing calculations, data and figures are unchanged, and the original assignment PDF is retained unmodified.
+
 ## Repository guide
 
 | Location | Contents |
@@ -46,4 +50,4 @@ These commands postprocess existing data; they do not run COMSOL or regenerate t
 
 Opening and solving `.mph` files requires COMSOL and an appropriate license; neither software nor license files are included. Both cylinder `.mph` files were saved without computed solution data because the full solved files were too large to upload. Recompute them in COMSOL to regenerate transient field solutions; the separately exported coefficient CSVs and screenshots remain available. The saved solution-state completeness of the sphere models has not been independently verified in COMSOL during this repository review. Consult the [model guide](hw09/models/README.md) before rerunning or interpreting selectable parameter values.
 
-ClassKit use is limited to authorized coursework. Do not commit credentials, license files, or COMSOL temporary lock files. Course-provided assignment documents are not included. The instructor's submission is a separately prepared discussion with relevant plot screenshots, not this model archive or a COMSOL-generated report. The homework submission PDF is intentionally not stored here.
+ClassKit use is limited to authorized coursework. Do not commit credentials, license files, or COMSOL temporary lock files. The course-provided HW9 assignment prompt is included for context; it is distinct from the separately prepared submission report. The instructor's submission is a separately prepared discussion with relevant plot screenshots, not this model archive or a COMSOL-generated report. The homework submission PDF is intentionally not stored here.
