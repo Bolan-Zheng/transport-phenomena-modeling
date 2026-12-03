@@ -18,7 +18,7 @@ def read_rows(filename):
         return list(csv.DictReader(handle))
 
 def values(rows, key):
-    return np.array([float(row[key]) for row in rows])
+    return np.array([float(row[key]) if row[key] else np.nan for row in rows])
 
 def save(fig, name):
     fig.savefig(RESULTS / (name + ".png"), dpi=300, facecolor="white")
@@ -40,7 +40,8 @@ checks = read_rows("HW9_Sphere_Validation_Re0p1.csv")
 for rows in (sweep, checks):
     drag = values(rows, "Drag_Total_N")
     components = values(rows, "Drag_Pressure_N") + values(rows, "Drag_Viscous_N")
-    assert np.allclose(drag, components, rtol=1e-4, atol=0)
+    available = np.isfinite(components)
+    assert np.allclose(drag[available], components[available], rtol=1e-4, atol=0)
     re = values(rows, "Re")
     speed = re * 0.001 / (1000 * 2 * 0.05)
     denominator = 0.5 * 1000 * speed**2 * np.pi * 0.05**2
@@ -54,12 +55,12 @@ fig.text(.5, .90, "Original finite channel | no-slip outer walls | Normal mesh",
 re = values(sweep, "Re")
 ax.loglog(re, values(sweep, "Cd"), "o-", color="#1764a0", lw=2,
           ms=6, label="COMSOL: total-stress integration", zorder=3)
-reference_re = np.geomspace(.1, 100, 300)
+reference_re = np.geomspace(.1, 500, 400)
 ax.loglog(reference_re, 24 / reference_re, "--", color="#d27629", lw=2,
           label=r"Stokes reference: $C_D=24/Re$ (low-$Re$ limit)")
 ax.set(xlabel=r"Reynolds number, $Re=\rho U_0(2R)/\mu$ [-]",
-       ylabel=r"Drag coefficient, $C_D$ [-]", xlim=(.08, 130), ylim=(.15, 750))
-ax.xaxis.set_major_locator(FixedLocator([.1, 1, 10, 100]))
+       ylabel=r"Drag coefficient, $C_D$ [-]", xlim=(.08, 700), ylim=(.03, 750))
+ax.xaxis.set_major_locator(FixedLocator([.1, 1, 10, 100, 500]))
 ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
 ax.grid(which="major", alpha=.27)
 ax.grid(which="minor", alpha=.10)
@@ -67,7 +68,7 @@ ax.legend(loc="lower left", fontsize=10)
 fig.text(.12, .055,
          r"$C_D=F_D/(\frac{1}{2}\rho U_0^2\pi R^2)$; $R=0.05$ m."
          "  Symbols are computed cases; connecting lines guide the eye.\n"
-         "Stokes flow assumes an unbounded uniform stream; the reference is not a high-Re prediction.",
+         "Stokes is a low-Re reference only. Re = 1000 did not converge and is excluded.",
          fontsize=9, color="#526170", linespacing=1.6)
 save(fig, "HW9_Sphere_Cd_vs_Re")
 

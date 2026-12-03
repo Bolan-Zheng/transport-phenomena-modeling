@@ -4,7 +4,7 @@ These CSV files were transcribed from the user's COMSOL result-table screenshots
 
 ## Files
 
-- `HW9_Sphere_Drag_Reynolds_Sweep.csv`: ten original-channel cases, Re = 0.1 to 100. Total, pressure, viscous and reaction forces are in N; Cd is dimensionless.
+- `HW9_Sphere_Drag_Reynolds_Sweep.csv`: eleven original-channel cases, Re = 0.1 to 500. Total, pressure, viscous and reaction forces are in N; Cd is dimensionless. Pressure/viscous contributions at Re = 500 were not supplied and are left blank, not inferred or set to zero.
 - `HW9_Sphere_Validation_Re0p1.csv`: four sequential mesh/boundary/domain checks at Re = 0.1.
 - `HW9_Sphere_Cd_vs_Re.png` / `.svg`: original-channel drag curve and the Stokes low-Re reference.
 - `HW9_Sphere_Validation_Re0p1.png` / `.svg`: stress- and reaction-based coefficients for the four checks.
@@ -34,5 +34,13 @@ Pressure contribution is `p*nx`; the remainder is viscous. Reaction force is `-r
 - The checks support sensitivity to boundary conditions and finite-domain extent. They do not justify treating Slip as the correct wall model for a physical no-slip channel, nor replacing the original sweep with these diagnostic cases.
 - Stokes' 24/Re is a low-Re, unbounded-uniform-flow reference, not a prediction across the entire plotted range.
 - Screenshot rounding can cause small differences between summed components and total force. The script checks consistency within 0.01%.
+
+## Higher-Re extension
+
+The supplied extended table adds Re = 500 with FD = 6.9348e-5 N, reaction drag = 7.1198e-5 N and Cd = 0.70637. It precedes the failed Re = 1000 step in the reported sweep. Force-extraction methods differ by 2.67% at Re = 500; the low-Re mesh check does not establish mesh independence at this higher Re.
+
+Re = 1000 reached 100 Newton iterations and the stationary solver reported: "Maximum number of Newton iterations reached" and "Returned solution is not converged." Although the parameter remained selectable and its final iterate could be evaluated, it is excluded from the valid-results CSV and curve. Re = 5000 and 10000 were requested but no completed results were supplied; they are not plotted. The failure is specific to this mesh, solver and parameter-stepping configuration, not proof of a physical critical Reynolds number or a universal convergence ceiling.
+
+See `../report/HW9_Sphere_Conclusions.md` for report-ready conclusions and limitations.
 
 Reproduce figures using `python hw09/src/plot_sphere_drag.py` with numpy and matplotlib installed. No COMSOL solve is performed.
