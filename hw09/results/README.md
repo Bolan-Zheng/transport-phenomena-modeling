@@ -1,17 +1,21 @@
-# Sphere drag data and figures
+# Homework 9 results
+
+This folder contains the sphere-flow data and figures (Part 1) and cylinder-flow screenshots (Part 2).
+
+## Part 1 — Sphere drag data and figures
 
 These CSV files were transcribed from the user's COMSOL result-table screenshots, not exported directly from the solver. Values retain the displayed precision; no extra precision or new simulations are implied.
 
-## Files
+### Files
 
 - `HW9_Sphere_Drag_Reynolds_Sweep.csv`: eleven original-channel cases, Re = 0.1 to 500. Total, pressure, viscous and reaction forces are in N; Cd is dimensionless. Pressure/viscous contributions at Re = 500 were not supplied and are left blank, not inferred or set to zero.
 - `HW9_Sphere_Validation_Re0p1.csv`: four sequential mesh/boundary/domain checks at Re = 0.1.
 - `HW9_Sphere_Cd_vs_Re.png` / `.svg`: original-channel drag curve and the Stokes low-Re reference.
 - `HW9_Sphere_Validation_Re0p1.png` / `.svg`: stress- and reaction-based coefficients for the four checks.
 
-PNG files are 300 dpi. SVG files retain vector graphics and text for resizing. Titles, axis labels, legends and explanatory notes are included in both formats.
+The two Python-generated sphere chart PNGs are 300 dpi. SVG files retain vector graphics and text for resizing. Titles, axis labels, legends and explanatory notes are included in both formats.
 
-## Definitions and conditions
+### Definitions and conditions
 
 Re = rho0 U0 (2R) / mu0; Cd = FD / (0.5 rho0 U0^2 pi R^2).
 
@@ -25,7 +29,7 @@ p*nx-mu0*(2*ux*nx+(uy+vx)*ny+(uz+wx)*nz)
 
 Pressure contribution is `p*nx`; the remainder is viscous. Reaction force is `-reacf(u)`, evaluated by summation over nodes on the combined sphere selection. Reaction Cd values in the comparison figure are derived from the reaction/stress force ratio and the displayed stress-based Cd (rounded inputs).
 
-## Interpretation and limitations
+### Interpretation and limitations
 
 - In the original channel at Re = 0.1, refinement changed stress drag from 1.8464e-9 to 1.8539e-9 N (+0.41%) and reaction force from 1.8748e-9 to 1.8650e-9 N (-0.52%). This is a two-mesh sensitivity check, not a complete convergence study. The exact refined preset and element count were not captured in the supplied screenshots and remain unverified.
 - On the refined mesh, replacing only the four side walls by Slip changed Cd from 472.09 to 333.14. The sphere remained no-slip.
@@ -35,7 +39,7 @@ Pressure contribution is `p*nx`; the remainder is viscous. Reaction force is `-r
 - Stokes' 24/Re is a low-Re, unbounded-uniform-flow reference, not a prediction across the entire plotted range.
 - Screenshot rounding can cause small differences between summed components and total force. The script checks consistency within 0.01%.
 
-## Higher-Re extension
+### Higher-Re extension
 
 The supplied extended table adds Re = 500 with FD = 6.9348e-5 N, reaction drag = 7.1198e-5 N and Cd = 0.70637. It precedes the failed Re = 1000 step in the reported sweep. Force-extraction methods differ by 2.67% at Re = 500; the low-Re mesh check does not establish mesh independence at this higher Re.
 
@@ -44,3 +48,83 @@ Re = 1000 reached 100 Newton iterations and the stationary solver reported: "Max
 See `../report/HW9_Sphere_Conclusions.md` for report-ready conclusions and limitations.
 
 Reproduce figures using `python hw09/src/plot_sphere_drag.py` with numpy and matplotlib installed. No COMSOL solve is performed.
+
+## Part 2 — Transient cylinder flow, Re = 100
+
+The four PNGs below are original COMSOL screenshots, renamed without modifying their image contents. They show the corrected case with dynamic viscosity 0.001 Pa s and mean inlet velocity 1 m/s. They are not the earlier diagnostic run with viscosity 0.01 Pa s and velocity 10 m/s.
+
+### Conditions and coefficient definitions
+
+| Quantity | Value |
+| --- | --- |
+| Channel length, L | 2.2 m |
+| Channel height, H | 0.41 m |
+| Cylinder radius, R | 0.05 m |
+| Cylinder center | (0.2, 0.2) m |
+| Out-of-plane width, W | 1 m (not geometrically modeled) |
+| Density, rho0 | 1 kg/m^3 |
+| Dynamic viscosity, mu0 | 0.001 Pa s |
+| Mean inlet velocity, U_mean | 1 m/s |
+| Diameter-based Reynolds number | 100 |
+| Study | 2D, Laminar Flow, Time Dependent, 0–7 s |
+| Mesh | Physics-controlled, Finer |
+
+The channel walls and cylinder are no-slip. The inlet is a smoothly ramped parabolic profile; the outlet uses zero gauge pressure.
+
+```text
+U_mean = ReD*mu0/(rho0*2*R)
+U_in(y,t) = 6*U_mean*y*(H-y)/H^2*step1(t[1/s])
+```
+
+The step function has location 0.05 and transitions from 0 to 1. The coefficient normalization is CL = FL/(0.5*rho0*U_mean^2*(2*R*W)) and CD = FD/(0.5*rho0*U_mean^2*(2*R*W)); it uses cylinder projected area, not the sphere area pi*R^2.
+
+Reaction forces are evaluated on the combined cylinder boundaries 5–8 using an Integral dataset and the tutorial expressions:
+
+```text
+CL integrand: -2*reacf(v)[N/m^2]*W/(spf.rho*U_mean^2*(2*R*W))
+CD integrand: -2*reacf(u)[N/m^2]*W/(spf.rho*U_mean^2*(2*R*W))
+```
+
+Reference workflow: [COMSOL — Flow Past a Cylinder](https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.cylinder_flow/cylinder_flow.html).
+
+### Screenshot index
+
+| File | Content |
+| --- | --- |
+| [HW9_Cylinder_Re100_Lift.png](HW9_Cylinder_Re100_Lift.png) | Lift coefficient over 0–7 s; oscillations grow and become approximately periodic. |
+| [HW9_Cylinder_Re100_Drag.png](HW9_Cylinder_Re100_Drag.png) | Drag coefficient over 0–7 s, including startup and the later periodic response. |
+| [HW9_Cylinder_Re100_Drag_Zoom.png](HW9_Cylinder_Re100_Drag_Zoom.png) | The same drag result with a zoomed display (approximately 2.5–7 s); no additional solve or smoothing. |
+| [HW9_Cylinder_Re100_Velocity_t7s.png](HW9_Cylinder_Re100_Velocity_t7s.png) | Velocity magnitude at t = 7 s, with the channel, alternating wake pattern, coordinates and color scale. |
+
+#### Lift coefficient
+
+![Cylinder lift coefficient, Re = 100](HW9_Cylinder_Re100_Lift.png)
+
+The later lift oscillations are approximately -0.90 to +0.86, with a visually estimated period of 0.34–0.35 s (about 2.9 Hz).
+
+#### Drag coefficient: full time history
+
+![Cylinder drag coefficient, Re = 100](HW9_Cylinder_Re100_Drag.png)
+
+The startup response is followed by small periodic variations around approximately 3.16.
+
+#### Drag coefficient: zoomed view
+
+![Cylinder drag coefficient, zoomed view, Re = 100](HW9_Cylinder_Re100_Drag_Zoom.png)
+
+Later values are approximately 3.14–3.18. The visually estimated period is about 0.17 s, approximately half the lift period.
+
+#### Velocity magnitude at 7 s
+
+![Cylinder velocity magnitude at t = 7 s, Re = 100](HW9_Cylinder_Re100_Velocity_t7s.png)
+
+The winding, alternating wake pattern is consistent with the periodic force histories. Colors show speed magnitude, not vorticity sign or rotation direction.
+
+### Sampling, provenance and status
+
+- Output times were `range(0,0.2,3.4) range(3.5,0.02,7)`, with solver steps set to Intermediate. Coarse early output produces angular/aliased traces; the change in plotted point density at 3.5 s is not a sudden physical transition.
+- All numerical estimates above are read approximately from screenshots, not computed from exported time-series data. No cylinder time-series CSV has been uploaded.
+- These plots provide a qualitative check, not a cylinder mesh- or time-step-independence study.
+- The Re = 10 comparison is pending; no low-Re cylinder result is claimed here.
+- The cylinder model file is not yet present in `../models/` at this update. Renaming screenshots does not create or modify a COMSOL model.
+- This README is a repository results guide. The separately prepared homework submission PDF is not included in this update.
