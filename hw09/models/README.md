@@ -11,7 +11,9 @@ All four model files are available. They were created with COMSOL Multiphysics 6
 
 ## Before rerunning
 
-The archive and companion data are available, but the saved solution-state completeness and internal model settings were not independently inspected or re-solved in COMSOL during this repository review. Do not assume the compact cylinder files include every transient solution frame. Recompute if field data required for postprocessing are absent; keep a copy before replacing existing solutions.
+Both `HW9_Cylinder_Re10_Transient.mph` and `HW9_Cylinder_Re100_Transient.mph` were intentionally saved **without computed solution data** because the full solved files were too large to upload. The uploaded files retain the model setup, but transient field solutions must be recomputed in COMSOL before field-based postprocessing or regenerating velocity plots. The separately exported coefficient CSVs and screenshots are preserved in [cylinder results](../results/cylinder/README.md).
+
+The internal model settings and saved solution-state completeness of the sphere models were not independently inspected or re-solved in COMSOL during this repository review. Keep a copy before replacing existing solutions.
 
 Check material properties, geometry selections, coefficient reference area, and study times against the [sphere](../results/sphere/README.md) or [cylinder](../results/cylinder/README.md) guide. In particular, the cylinder uses rho = 1 kg/m^3, mu = 0.001 Pa s and mean speed 0.1/1 m/s; its projected area is 2R*W, not pi*R^2. The sphere uses rho = 1000 kg/m^3, mu = 0.001 Pa s and projected area pi*R^2.
 

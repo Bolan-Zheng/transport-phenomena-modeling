@@ -44,6 +44,6 @@ These commands postprocess existing data; they do not run COMSOL or regenerate t
 
 ## Software and submission notes
 
-Opening and solving `.mph` files requires COMSOL and an appropriate license; neither software nor license files are included. The model files are available for inspection and rerunning, but their saved solution-state completeness has not been verified in COMSOL during this repository review. Consult the model guide before recomputing or interpreting selectable parameter values.
+Opening and solving `.mph` files requires COMSOL and an appropriate license; neither software nor license files are included. Both cylinder `.mph` files were saved without computed solution data because the full solved files were too large to upload. Recompute them in COMSOL to regenerate transient field solutions; the separately exported coefficient CSVs and screenshots remain available. The saved solution-state completeness of the sphere models has not been independently verified in COMSOL during this repository review. Consult the [model guide](hw09/models/README.md) before rerunning or interpreting selectable parameter values.
 
 ClassKit use is limited to authorized coursework. Do not commit credentials, license files, or COMSOL temporary lock files. Course-provided assignment documents are not included. The instructor's submission is a separately prepared discussion with relevant plot screenshots, not this model archive or a COMSOL-generated report. The homework submission PDF is intentionally not stored here.
