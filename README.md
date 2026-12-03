@@ -27,7 +27,9 @@ The Re = 100 case uses a 2D time-dependent model with rho = 1 kg/m^3, mu = 0.001
 
 Four [Re = 100 screenshots and brief descriptions](hw09/results/README.md#part-2--transient-cylinder-flow-re--100) are available: lift history, drag history, zoomed drag history, and velocity magnitude at 7 s. The later force histories show approximately periodic behavior; screenshot-based numerical estimates are approximate.
 
-The Re = 10 comparison is pending. The cylinder `.mph` file and exported coefficient time-series data are not yet uploaded. No cylinder mesh- or time-step-independence claim is made.
+Three [Re = 10 comparison screenshots](hw09/results/README.md#re--10-comparison) are also available: lift history, drag history and velocity magnitude at 70 s. With mean inlet velocity 0.1 m/s, startup fluctuations decay and the coefficients approach approximately CL = 0.079 and CD = 8.4, without the sustained periodic oscillations seen at Re = 100.
+
+The two solved cylinder `.mph` files are not uploaded because the user reports that their sizes prevent the attempted upload; they should be kept in local backups. No exported cylinder coefficient time-series data are available. The repository therefore documents screenshot-level results and settings, not a complete reproducible cylinder solver archive. No cylinder mesh- or time-step-independence claim is made.
 
 ## Reproducing the sphere charts
 

@@ -112,11 +112,25 @@ Reference workflow: [COMSOL — Flow Past a Cylinder](https://doc.comsol.com/6.4
 - The visually estimated drag period is about 0.17 s, approximately half the lift period.
 - The winding, alternating wake pattern is consistent with the periodic force histories. Colors show speed magnitude, not vorticity sign or rotation direction.
 
+### Re = 10 comparison
+
+The same geometry, material properties, mesh and boundary-condition types were retained. ReD was reduced to 10, giving U_mean = 0.1 m/s with rho0 = 1 kg/m^3 and mu0 = 0.001 Pa s. The time-dependent calculation used output times `range(0,0.2,70)` and was extended to 70 s to allow the slower flow to settle.
+
+| File | Content |
+| --- | --- |
+| [HW9_Cylinder_Re10_Lift.png](HW9_Cylinder_Re10_Lift.png) | Lift coefficient over 0–70 s; startup oscillations decay and the coefficient approaches approximately 0.079. |
+| [HW9_Cylinder_Re10_Drag.png](HW9_Cylinder_Re10_Drag.png) | Drag coefficient over 0–70 s; the startup response settles to approximately 8.4. |
+| [HW9_Cylinder_Re10_Velocity_t70s.png](HW9_Cylinder_Re10_Velocity_t70s.png) | Velocity magnitude at t = 70 s; the wake is approximately straight rather than alternating as in the Re = 100 snapshot. |
+
+At the plotted resolution, the force coefficients are essentially constant after approximately 10 s, with no sustained periodic oscillation visible. In contrast, the Re = 100 force histories retain periodic oscillations. Together with the wake snapshots, this supports suppression of periodic vortex shedding when Re is reduced to 10 for this configuration. The small nonzero lift is consistent with the cylinder center at y = 0.2 m being offset from the channel midline at y = 0.205 m.
+
+These are approximate screenshot readings, not statistics calculated from exported time series. The two velocity figures use different color-bar ranges; colors indicate speed magnitude and cannot by themselves establish rotation direction. The larger Re = 10 drag coefficient does not imply a larger drag force, because the normalizing velocity is ten times smaller.
+
 ### Sampling, provenance and status
 
-- Output times were `range(0,0.2,3.4) range(3.5,0.02,7)`, with solver steps set to Intermediate. Coarse early output produces angular/aliased traces; the change in plotted point density at 3.5 s is not a sudden physical transition.
+- For Re = 100, output times were `range(0,0.2,3.4) range(3.5,0.02,7)`, with solver steps set to Intermediate. Coarse early output produces angular/aliased traces; the change in plotted point density at 3.5 s is not a sudden physical transition.
 - All numerical estimates above are read approximately from screenshots, not computed from exported time-series data. No cylinder time-series CSV has been uploaded.
 - These plots provide a qualitative check, not a cylinder mesh- or time-step-independence study.
-- The Re = 10 comparison is pending; no low-Re cylinder result is claimed here.
-- The cylinder model file is not yet present in `../models/` at this update. Renaming screenshots does not create or modify a COMSOL model.
+- Both the Re = 100 (0–7 s) and Re = 10 (0–70 s) screenshot sets are available; the low-Re comparison does not locate a critical Reynolds number.
+- Neither cylinder `.mph` file is uploaded: the user reports that both solved transient models are too large for the attempted upload. Keep the Re = 100 and Re = 10 models in local backups. The screenshots and documented settings are available here, but they are not substitutes for the full transient solutions and do not enable exact solver-level reproduction. No model file was deleted or modified by the screenshot renames.
 - This README is a repository results guide. The separately prepared homework submission PDF is not included in this update.
