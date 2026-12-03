@@ -1,0 +1,5 @@
+Case,Re,Mesh,Outer_Wall,Inlet_x_m,Outlet_x_m,Sphere_Center_x_m,Surface_Area_m2,Drag_Total_N,Drag_Reaction_N,Drag_Pressure_N,Drag_Viscous_N,Cd
+Original channel,0.1,Normal,No slip,0,2.2,0.2,0.031237,1.8464e-9,1.8748e-9,6.2161e-10,1.2247e-9,470.17
+Refined mesh,0.1,Refined,No slip,0,2.2,0.2,0.031384,1.8539e-9,1.8650e-9,6.2744e-10,1.2264e-9,472.09
+Slip outer walls,0.1,Refined,Slip,0,2.2,0.2,0.031384,1.3082e-9,1.3159e-9,4.4092e-10,8.6733e-10,333.14
+Extended upstream domain,0.1,Refined,Slip,-0.8,2.2,0.2,0.031384,1.1030e-9,1.1094e-9,3.6642e-10,7.3655e-10,280.87
