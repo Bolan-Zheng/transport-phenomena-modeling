@@ -11,18 +11,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter
 
-RESULTS = Path(__file__).resolve().parents[1] / "results"
+RESULTS = Path(__file__).resolve().parents[1] / "results" / "sphere"
+DATA = RESULTS / "data"
+FIGURES = RESULTS / "figures"
+FIGURES.mkdir(parents=True, exist_ok=True)
 
 def read_rows(filename):
-    with (RESULTS / filename).open(newline="", encoding="utf-8") as handle:
+    with (DATA / filename).open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
 def values(rows, key):
     return np.array([float(row[key]) if row[key] else np.nan for row in rows])
 
 def save(fig, name):
-    fig.savefig(RESULTS / (name + ".png"), dpi=300, facecolor="white")
-    fig.savefig(RESULTS / (name + ".svg"), facecolor="white",
+    fig.savefig(FIGURES / (name + ".png"), dpi=300, facecolor="white")
+    fig.savefig(FIGURES / (name + ".svg"), facecolor="white",
                 metadata={"Date": None})
     plt.close(fig)
 

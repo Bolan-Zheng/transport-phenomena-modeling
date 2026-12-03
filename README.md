@@ -1,48 +1,49 @@
-# Advanced Transport Phenomena Course Project — Modeling
+# Advanced Transport Phenomena — Modeling
 
-COMSOL simulations, Python numerical modeling, and result verification for Advanced Transport Phenomena coursework. Models were created with COMSOL Multiphysics 6.4 (ClassKit License).
+COMSOL modeling and Python postprocessing for Advanced Transport Phenomena coursework. Homework 9 compares finite-channel flow past a sphere with transient flow past a cylinder. Models were created in COMSOL Multiphysics 6.4 (ClassKit License); coefficient exports identify version 6.4.0.429.
 
-## Repository layout
+## Homework 9 at a glance
 
-| Path | Purpose |
+| Study | Available results | Main finding | Discussion |
+| --- | --- | --- | --- |
+| Part 1: sphere, stationary 3D | Eleven retained cases, Re = 0.1–500; four baseline flow images; two comparison charts; low-Re sensitivity checks | Drag coefficient decreases with Re. The low-Re excess over Stokes' law is strongly sensitive to wall conditions and upstream domain extent. | [Sphere conclusions](hw09/report/HW9_Sphere_Conclusions.md) |
+| Part 2: cylinder, transient 2D | Re = 10 and 100 models; four original coefficient CSVs; seven screenshots; merged histories and computed statistics | Re = 10 approaches constant force coefficients; Re = 100 sustains approximately periodic lift and drag. | [Cylinder conclusions](hw09/report/HW9_Cylinder_Conclusions.md) |
+
+The unconverged sphere Re = 1000 iterate is excluded. A completed solve is not, by itself, evidence of mesh independence or physical stability; neither study includes a complete mesh/time-step-independence assessment.
+
+## Repository guide
+
+| Location | Contents |
 | --- | --- |
-| [hw09/models/](hw09/models/) | COMSOL `.mph` models |
-| [hw09/src/](hw09/src/) | Python postprocessing scripts |
-| [hw09/results/](hw09/results/) | Screenshots, generated figures, exported/transcribed data, and a detailed results guide |
-| [hw09/report/](hw09/report/) | Repository analysis and discussion; separate from the homework submission PDF |
+| [Models](hw09/models/README.md) | Four `.mph` files, case settings, and rerun notes |
+| [Results index](hw09/results/README.md) | Separate sphere/cylinder collections; links rather than embedded images |
+| [Sphere data and figures](hw09/results/sphere/README.md) | Screenshot-transcribed force tables, flow screenshots, and generated PNG/SVG charts |
+| [Cylinder data and figures](hw09/results/cylinder/README.md) | Unmodified COMSOL exports, processed CSVs, force histories, and velocity snapshots |
+| [Discussion](hw09/report/) | Repository conclusions, separate from the homework submission PDF |
+| [Postprocessing](hw09/src/README.md) | Scripts, requirements, and validation commands |
 
-## Homework 9
+## Reproduce and check the exported data
 
-### Part 1 — Flow past a sphere
-
-- [Baseline Re = 10 model](hw09/models/HW9_Sphere_Re10_Results.mph) and [Reynolds-number sweep model](hw09/models/HW9_Sphere_Reynolds_Sweep.mph).
-- Reported sweep data cover Re = 0.1–500. The unconverged Re = 1000 iterate is excluded from the valid-results CSV and curve.
-- Four baseline flow screenshots, two generated comparison charts, and low-Re mesh/boundary/domain sensitivity checks are available.
-- [Detailed sphere discussion](hw09/report/HW9_Sphere_Conclusions.md) and [data, definitions, provenance and limitations](hw09/results/README.md#part-1--sphere-drag-data-and-figures).
-- The low-Re refinement check is not a complete mesh-independence study and does not validate the high-Re mesh.
-
-### Part 2 — Transient flow past a cylinder
-
-The Re = 100 case uses a 2D time-dependent model with rho = 1 kg/m^3, mu = 0.001 Pa s, cylinder diameter 0.1 m and mean inlet velocity 1 m/s.
-
-Four [Re = 100 screenshots and brief descriptions](hw09/results/README.md#part-2--transient-cylinder-flow-re--100) are available: lift history, drag history, zoomed drag history, and velocity magnitude at 7 s. The later force histories show approximately periodic behavior; screenshot-based numerical estimates are approximate.
-
-Three [Re = 10 comparison screenshots](hw09/results/README.md#re--10-comparison) are also available: lift history, drag history and velocity magnitude at 70 s. With mean inlet velocity 0.1 m/s, startup fluctuations decay and the coefficients approach approximately CL = 0.079 and CD = 8.4, without the sustained periodic oscillations seen at Re = 100.
-
-The two solved cylinder `.mph` files are not uploaded because the user reports that their sizes prevent the attempted upload; they should be kept in local backups. No exported cylinder coefficient time-series data are available. The repository therefore documents screenshot-level results and settings, not a complete reproducible cylinder solver archive. No cylinder mesh- or time-step-independence claim is made.
-
-## Reproducing the sphere charts
-
-With Python, NumPy and Matplotlib installed, run from the repository root:
+From the repository root, with Python 3.10 or newer:
 
 ```bash
+python hw09/src/analyze_cylinder.py --check
+python -m unittest discover -s hw09/src -p 'test_*.py'
+```
+
+The cylinder check needs only Python's standard library. It verifies the raw time grids and compares the committed processed CSVs with fresh calculations. To regenerate those CSVs, omit `--check`.
+
+To regenerate the two sphere charts:
+
+```bash
+python -m pip install -r hw09/src/requirements.txt
 python hw09/src/plot_sphere_drag.py
 ```
 
-This regenerates the sphere charts from the CSV files; it does not solve COMSOL models. The cylinder figures are original screenshots rather than script-generated curves.
+These commands postprocess existing data; they do not run COMSOL or regenerate the original screenshots. Sphere tables retain screenshot precision, whereas cylinder histories are direct COMSOL exports. The [results guides](hw09/results/README.md) explain provenance and limitations.
 
 ## Software and submission notes
 
-COMSOL is required to open and solve the `.mph` models; the repository does not include the software or a license. ClassKit use is limited to authorized coursework. Do not commit credentials, license files, or temporary lock files. Course-provided assignment documents are not included.
+Opening and solving `.mph` files requires COMSOL and an appropriate license; neither software nor license files are included. The model files are available for inspection and rerunning, but their saved solution-state completeness has not been verified in COMSOL during this repository review. Consult the model guide before recomputing or interpreting selectable parameter values.
 
-The models are retained as working/reproducibility files, not as the submission package. The instructor requests discussion and relevant plot screenshots rather than full simulation files or COMSOL-generated reports. The separately prepared homework submission PDF is not added here.
+ClassKit use is limited to authorized coursework. Do not commit credentials, license files, or COMSOL temporary lock files. Course-provided assignment documents are not included. The instructor's submission is a separately prepared discussion with relevant plot screenshots, not this model archive or a COMSOL-generated report. The homework submission PDF is intentionally not stored here.

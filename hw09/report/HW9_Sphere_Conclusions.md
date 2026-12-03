@@ -16,7 +16,7 @@ The upstream low-speed region may appear wedge-shaped in a planar color plot; it
 
 ## Drag coefficient versus Reynolds number
 
-![Drag coefficient versus Reynolds number](../results/HW9_Sphere_Cd_vs_Re.png)
+![Drag coefficient versus Reynolds number](../results/sphere/figures/HW9_Sphere_Cd_vs_Re.png)
 
 Across the retained sweep from Re = 0.1 to 500, Cd decreases from 470.17 to 0.70637, while the dimensional drag increases from 1.8464e-9 to 6.9348e-5 N. Thus, a decreasing drag coefficient does not imply a decreasing force: the reference dynamic pressure grows with the square of inlet speed.
 
@@ -24,7 +24,7 @@ At low Reynolds numbers the results approximately follow an inverse-Re trend but
 
 ## Mesh and boundary-condition sensitivity
 
-![Mesh and boundary-condition checks](../results/HW9_Sphere_Validation_Re0p1.png)
+![Mesh and boundary-condition checks](../results/sphere/figures/HW9_Sphere_Validation_Re0p1.png)
 
 At Re = 0.1, refining the mesh changed stress-integrated drag by only +0.41% and reaction drag by -0.52%. The two extraction methods differed by approximately 0.60% on the refined mesh. These checks suggest that neither the tested mesh refinement nor the chosen force-extraction method accounts for the much larger low-Re discrepancy from Stokes' law. Two meshes are not sufficient to demonstrate complete mesh independence, especially at higher Re.
 
@@ -44,4 +44,4 @@ The model captures the baseline velocity deficit, streamline deflection and decr
 
 ## Data provenance
 
-All numerical values were transcribed at the precision displayed in the supplied COMSOL screenshots. The exact refined-mesh preset and element count were not documented in those screenshots. No missing force components were invented. Figures and CSV data are provided in `../results/`, with a reproducible plotting script in `../src/plot_sphere_drag.py`. These notes cover the sphere-flow portion only, not the separate cylinder-flow model.
+All numerical values were transcribed at the precision displayed in the supplied COMSOL screenshots. The exact refined-mesh preset and element count were not documented in those screenshots. No missing force components were invented. See the [sphere results guide](../results/sphere/README.md) for figures, CSV data and definitions, and the [plotting script](../src/plot_sphere_drag.py) for chart reproduction. These notes cover the sphere-flow portion only, not the separate cylinder-flow model.
